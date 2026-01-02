@@ -1,0 +1,1322 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FictionFlare</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    * { 
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    }
+    body { 
+      background-color: #121212; 
+      color: #fff; 
+      transition: background-color 0.3s ease, color 0.3s ease; 
+    }
+    body.light-theme { 
+      background-color: #f9f9f9; 
+      color: #1f1f29; 
+    }
+
+    /* Navbar */
+    nav { 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      background-color: #1f1f29; 
+      padding: 0.75rem 2rem; 
+      box-shadow: 0 1px 5px rgba(0,0,0,0.6); 
+    }
+    body.light-theme nav { 
+      background-color: #ffffff; 
+      box-shadow: 0 1px 5px rgba(0,0,0,0.1); 
+    }
+    
+    .nav-left { 
+      display: flex; 
+      align-items: center; 
+      gap: 0.6rem; 
+      cursor: pointer; 
+      color: inherit; 
+    }
+    .nav-left .brand { 
+      font-weight: 700; 
+      font-size: 1.2rem; 
+    }
+    ul.nav-links { 
+      list-style: none; 
+      display: flex; 
+      gap: 1.8rem; 
+      font-weight: 600; 
+      font-size: 0.95rem; 
+    }
+    ul.nav-links li:hover { 
+      color: #7f3fff; 
+    }
+    .nav-right { 
+      display: flex; 
+      align-items: center; 
+      gap: 1.2rem; 
+    }
+    .dark-mode-btn { 
+      width: 36px; 
+      height: 36px; 
+      border-radius: 50%; 
+      background-color: #33303e; 
+      border: none; 
+      cursor: pointer; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      color: #b8b7c0; 
+      font-size: 1.2rem; 
+    }
+    .dark-mode-btn:hover { 
+      background-color: #7f3fff; 
+      color: #fff; 
+    }
+    /* Sign up button */
+        .sign-up-btn {
+          background: linear-gradient(135deg, #7f3fff, #4e00b3);
+          border: none;
+          color: white;
+          font-weight: 700;
+          font-size: 0.95rem;
+          padding: 0.55rem 1.5rem;
+          border-radius: 12px;
+          cursor: pointer;
+          box-shadow:
+            0 0 8px #7f3fff88,
+            0 0 20px #7f3fff55;
+          transition: box-shadow 0.3s ease;
+        }
+        .sign-up-btn:hover,
+        .sign-up-btn:focus {
+          box-shadow:
+            0 0 14px #a35cffcc,
+            0 0 36px #a35cffcc;
+          outline-offset: 3px;
+          outline-color: #a35cffcc;
+          outline-style: solid;
+        }
+        /* Accessible focus */
+        a:focus, button:focus, .nav-left:focus, ul.nav-links li:focus {
+          outline: 2px solid #7f3fff;
+          outline-offset: 2px;
+        }
+
+        
+        
+        :root {
+            --purplish-blue: #6a5acd;
+            --light-purple: #9370db;
+            --dark-purple: #483d8b;
+        }
+        
+        /* Glowing effect for buttons and highlights */
+        .glow {
+            box-shadow: 0 0 10px var(--purplish-blue), 0 0 20px var(--purplish-blue);
+            transition: all 0.3s ease;
+        }
+        
+        .glow:hover {
+            box-shadow: 0 0 15px var(--purplish-blue), 0 0 30px var(--purplish-blue);
+        }
+    /*.cart-button { 
+      position: relative; 
+      background: transparent; 
+      border: none; 
+      color: white; 
+      font-size: 24px; 
+      cursor: pointer; 
+    }
+    .cart-count { 
+      position: absolute; 
+      top: -6px; 
+      right: -10px; 
+      background: #ef4444; 
+      color: white; 
+      font-size: 12px; 
+      font-weight: bold; 
+      padding: 2px 6px; 
+      border-radius: 9999px; 
+    }*/
+
+    /* Transparent container for slider 1 */
+    #container1 { 
+      margin: 0; 
+      padding: 0; 
+      background: transparent; 
+      width: 100%; 
+      height: 100vh; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+    }
+    #container1 .inner-box { 
+      background: transparent; 
+      width: 100%; 
+      height: 100%; 
+      border-radius: 0; 
+      box-shadow: none; 
+      padding: 0; 
+    }
+
+    /* Slider 1 full screen */
+    #slider1 { 
+      position: relative; 
+      overflow: hidden; 
+      width: 100%; 
+      height: 100%; 
+    }
+    #slider1 .slider-container { 
+      display: flex; 
+      height: 100%; 
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); 
+    }
+    #slider1 .slide { 
+      min-width: 100%; 
+      height: 100%; 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center; 
+      align-items: center; 
+      position: relative; 
+    }
+    #slider1 .slide-img { 
+      width: 100%; 
+      height: 100%; 
+    }
+    #slider1 .slide-img img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+    }
+    #slider1 .slide-info { 
+      position: absolute; 
+      bottom: 10%; 
+      text-align: center; 
+      color: white; 
+      background: rgba(0,0,0,0.5); 
+      padding: 1rem; 
+      border-radius: 12px; 
+    }
+    #slider1 .preview-btn { 
+      margin-top: 10px; 
+      background: linear-gradient(90deg, #4361ee, #3a0ca3);
+      color: white; 
+      border: none; 
+      padding: 12px 28px; 
+      border-radius: 50px; 
+      font-size: 1rem; 
+      cursor: pointer; 
+    }
+
+    #slider1 .slider-arrows { 
+      display: flex; 
+      justify-content: space-between; 
+      position: absolute; 
+      top: 50%; 
+      left: 0; 
+      right: 0; 
+      transform: translateY(-50%); 
+      padding: 0 20px; 
+    }
+    #slider1 .arrow { 
+      width: 50px; 
+      height: 50px; 
+      background: rgba(255,255,255,0.7); 
+      border-radius: 50%; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      cursor: pointer; 
+    }
+
+    /* ✅ Fixed Video popup */
+    .video-popup { 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%; 
+      background: rgba(0,0,0,0.92); 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      z-index: 1000; 
+      opacity: 0; 
+      visibility: hidden; 
+      transition: opacity 0.3s, visibility 0.3s; 
+    }
+    .video-popup.active { 
+      opacity: 1; 
+      visibility: visible; 
+    }
+    .video-container { 
+      width: 90%; 
+      max-width: 900px; 
+      position: relative; 
+    }
+    .video-container iframe { 
+      width: 100%; 
+      height: 506px; 
+      border: none; 
+    }
+    .close-btn { 
+      position: absolute; 
+      top: -50px; 
+      right: 0; 
+      font-size: 32px; 
+      color: white; 
+      cursor: pointer; 
+    }
+
+    /* Circle slider */
+    #container { 
+      width: 100%; 
+      padding: 80px 0 40px; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+    }
+    .heading-above-circle { 
+      font-size: 1.8rem; 
+      font-weight: 700; 
+      margin-bottom: 30px; 
+      text-align: center; 
+    }
+    .slider { 
+      display: flex; 
+      gap: 40px; 
+      justify-content: center; 
+      flex-wrap: wrap; 
+    }
+
+    .circle-item { 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      gap: 10px;
+    }
+    .circle-label  { 
+      font-size: 1rem; 
+      font-weight: 500; 
+      text-align: center; 
+      color: white;
+  text-decoration: none;
+      
+    }
+    body.light-theme .circle-label { 
+      color: #1f1f29;
+    }
+
+    .circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #222, #000);
+      box-shadow: 0 0 15px #0ff, 0 0 30px #0ff, inset 0 0 15px #0ff;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+    }
+    .circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .circle.active { transform: scale(1.4); box-shadow: 0 0 30px #0ff, 0 0 60px #0ff, inset 0 0 30px #0ff;
+     ; }
+
+    /* ✅ CSS-section2 */
+    #section2 {
+      padding: 30px;
+      background:transparent;
+      border-radius: 15px;
+      margin: 30px auto;
+      color: #fff;
+      max-width: 1200px;
+    }
+
+    /* ✅ Only change: Top Trending text color by theme */
+    #section2 h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #fff; /* dark theme default */
+      transition: color 0.3s ease;
+    }
+    body.light-theme #section2 h2 {
+      color: #1f1f29; /* light theme color */
+    }
+
+    #section2 .trending-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    #section2 .trending-card {
+      background: #2a2a2a;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #section2 .trending-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.4);
+    }
+
+    #section2 .book-cover {
+      width: 100px;
+      height: 140px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    #section2 .card-info { flex: 1; }
+
+    #section2 .card-info h3 { font-size: 18px; margin: 0 0 5px; }
+
+    #section2 .genre { font-size: 14px; color: #a78bfa; margin-bottom: 6px; }
+
+    #section2 .desc { font-size: 13px; color: #bbb; margin-bottom: 8px; line-height: 1.3em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+
+    #section2 .card-footer { display: flex; justify-content: space-between; font-size: 12px; color: #aaa; }
+
+    #section2 .rank-badge { position: absolute; top: 8px; left: 8px; background: #ff9800; color: #fff; font-size: 12px; font-weight: bold; padding: 4px 6px; border-radius: 5px; }
+    /* Spotlight Section */
+  #spotlight {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto 60px auto;
+  }
+  #spotlight h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #fff;
+    transition: color 0.3s ease;
+    text-align: center;
+  }
+  body.light-theme #spotlight h2 {
+    color: #1f1f29;
+  }
+
+  .spotlight-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .spotlight-card {
+    position: relative;
+    width: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #2a2a2a;
+  }
+  body.light-theme .spotlight-card {
+    background: #f2f2f2;
+  }
+
+  .spotlight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+
+  .novel-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-info {
+    padding: 12px;
+  }
+  .card-info h3 {
+    font-size: 18px;
+    margin: 0 0 5px;
+    color: #fff;
+  }
+  body.light-theme .card-info h3 {
+    color: #1f1f29;
+  }
+  .card-info .genre {
+    font-size: 14px;
+    color: #a78bfa;
+  }
+
+  .play-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+    color: #fff;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  body.light-theme .play-overlay {
+    color: #1f1f29;
+  }
+
+  /* Trailer Popup */
+  .trailer-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+  .trailer-popup.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .trailer-container {
+    width: 90%;
+    max-width: 800px;
+    position: relative;
+  }
+  .trailer-container video {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  .trailer-container .close-btn {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+  }
+  body.light-theme .trailer-container .close-btn {
+    color: #1f1f29;
+  }
+  /* Section */
+#recent-articles {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+#recent-articles h2 {
+  font-size: 26px;
+  color: #fff;
+  margin-bottom: 20px;
+}
+body.light-theme #recent-articles h2 { color: #1f1f29; }
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.see-all {
+  color: #a78bfa;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* Articles Grid */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.article-card {
+  background: #2a2a2a;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+body.light-theme .article-card { background: #f2f2f2; }
+.article-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+.article-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+.card-info {
+  padding: 12px;
+}
+.card-info h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+  color: #fff;
+}
+body.light-theme .card-info h3 { color: #1f1f29; }
+.card-info .date {
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* Popup */
+.trailer-popup {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.trailer-popup.active {
+  opacity: 1;
+  visibility: visible;
+}
+.trailer-container {
+  width: 90%;
+  max-width: 500px; /* Shorts are vertical, so smaller popup */
+  position: relative;
+}
+.trailer-container iframe {
+  width: 100%;
+  height: 500px; /* vertical look */
+  border-radius: 10px;
+}
+.close-btn {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+}
+body.light-theme .close-btn { color: #1f1f29; }
+/* Headings Base */
+h1, h2, h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  text-align: center;
+  margin: 20px 0;
+  font-size: 2.5rem;
+  transition: all 0.3s ease;
+}
+
+/* Dark Mode - White with SkyBlue Glow */
+body:not(.light-theme) h1,
+body:not(.light-theme) h2,
+body:not(.light-theme) h3 {
+  color: #fff;
+  text-shadow: 0 0 10px #87CEEB,
+               0 0 20px #87CEEB,
+               0 0 40px #87CEEB;
+}
+
+/* Light Mode - Black with SkyBlue Glow */
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3 {
+  color: #000;
+  text-shadow: 0 0 10px #87CEEB,
+               0 0 20px #87CEEB,
+               0 0 40px #87CEEB;
+}
+.footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid rgba(135, 206, 250, 0.4);
+  transition: all 0.3s ease;
+}
+
+/* 🌙 Dark Mode */
+body:not(.light-theme) .footer {
+  background: rgba(10, 10, 20, 0.95);
+  color: #fff;
+}
+
+body:not(.light-theme) .footer-logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 10px skyblue;
+}
+
+body:not(.light-theme) .footer-tagline {
+  font-style: italic;
+  color: #bbb;
+  text-shadow: 0 0 6px rgba(135, 206, 250, 0.6);
+  margin-bottom: 15px;
+}
+
+body:not(.light-theme) .footer-links a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #ddd;
+  transition: 0.3s;
+}
+
+body:not(.light-theme) .footer-links a:hover {
+  color: skyblue;
+  text-shadow: 0 0 8px skyblue;
+}
+
+body:not(.light-theme) .footer-copy {
+  margin-top: 15px;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+/* ☀️ Light Mode */
+body.light-theme .footer {
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+}
+
+body.light-theme .footer-logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #000;
+  text-shadow: 0 0 8px skyblue;
+}
+
+body.light-theme .footer-tagline {
+  font-style: italic;
+  color: #444;
+  text-shadow: 0 0 6px rgba(135, 206, 250, 0.4);
+  margin-bottom: 15px;
+}
+
+body.light-theme .footer-links a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #333;
+  transition: 0.3s;
+}
+
+body.light-theme .footer-links a:hover {
+  color: skyblue;
+  text-shadow: 0 0 8px skyblue;
+}
+
+body.light-theme .footer-copy {
+  margin-top: 15px;
+  font-size: 0.85rem;
+  color: #666;
+}
+/* Base */
+.magic-footer {
+  padding: 50px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* 🌙 Dark Mode */
+body:not(.light-theme) .magic-footer {
+  background: #000; /* Pure Black */
+  color: #fff;
+  box-shadow: 0 -5px 20px rgba(135, 206, 250, 0.3);
+}
+
+/* ☀️ Light Mode */
+body.light-theme .magic-footer {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 -5px 20px rgba(135, 206, 250, 0.2);
+}
+
+/* Footer Logo */
+.footer-logo {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-shadow: 0 0 12px skyblue, 0 0 24px skyblue;
+  animation: shimmer 3s infinite linear;
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% { text-shadow: 0 0 8px skyblue, 0 0 16px skyblue; }
+  50% { text-shadow: 0 0 16px deepskyblue, 0 0 32px skyblue; }
+  100% { text-shadow: 0 0 8px skyblue, 0 0 16px skyblue; }
+}
+
+/* Tagline */
+.footer-tagline {
+  font-style: italic;
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+  opacity: 0.85;
+  text-shadow: 0 0 6px rgba(135,206,250,0.6);
+}
+
+/* Links */
+.footer-links a {
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+}
+
+body:not(.light-theme) .footer-links a { color: #ddd; }
+body.light-theme .footer-links a { color: #333; }
+
+.footer-links a::after {
+  content: "★"; /* Star appears on hover */
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translateX(-50%) scale(0);
+  color: skyblue;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: skyblue;
+  text-shadow: 0 0 8px skyblue;
+}
+
+.footer-links a:hover::after {
+  transform: translateX(-50%) scale(1.2);
+  opacity: 1;
+}
+
+/* Copy text */
+.footer-copy {
+  margin-top: 25px;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+nav a {
+      color: white;       /* Text ka color black rakha */
+      text-decoration: none; /* Underline hata di */
+    }
+  
+/* ✅ Fix: Navbar text visible in light theme */
+body.light-theme nav a,
+body.light-theme .nav-left,
+body.light-theme .nav-left .brand,
+body.light-theme ul.nav-links li {
+  color: black !important;
+}
+/* Compact Navbar with Clear Logo */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 1.5rem; /* slim padding */
+  height: 70px; /* fixed navbar height */
+}
+
+.logo-img {
+  height: 55px; /* bigger clear logo */
+  width: auto;
+  object-fit: contain;
+  transition: filter 0.3s ease;
+}
+
+/* Light/Dark theme for logo */
+body.light-theme .logo-img {
+  filter: invert(1) brightness(0);
+}
+body:not(.light-theme) .logo-img {
+  filter: invert(0);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-left .brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.nav-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+ul.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.8rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+/* Footer Logo Styling */
+.footer-logo-img {
+  height: 95px;   /* bigger for clarity in footer */
+  width: auto;
+  margin-bottom: 18px;
+  transition: filter 0.3s ease;
+}
+
+/* Light/Dark theme for footer logo */
+body.light-theme .footer-logo-img {
+  filter: invert(1) brightness(0);
+}
+body:not(.light-theme) .footer-logo-img {
+  filter: invert(0);
+}
+
+
+
+
+</style>
+</head>
+<body>
+<!-- The rest of your 667-line HTML content continues here exactly as your original file -->
+<body>
+  <nav role="navigation" aria-label="Primary">
+  <div class="nav-left">
+    <img src="NOVELS/WEB LOGO 2.PNG" class="logo-img" alt="Logo">
+    <span class="brand">FictionFlare</span>
+  </div>
+
+  <div class="nav-center">
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="arrival.html">New Arrivals</a></li>
+      <li><a href="catalogues.html">Catalogues</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="nav-right">
+    <button class="dark-mode-btn" type="button">&#9790;</button>
+    <button class="sign-up-btn" type="button"><a href="sign-up-form.html">Sign Up</a></button>
+  </div>
+</nav>
+
+  <!-- Fullscreen Slider -->
+  <div id="container1">
+    <div class="container inner-box">
+      <div id="slider1">
+        <div class="slider-container">
+          <!-- Slide 1 -->
+          <div class="slide">
+            <div class="slide-img"><img src="NOVELS/slider1.jpg" alt="Fantasy novel"></div>
+            <div class="slide-info">
+              <h3>Peer-e-Kamil</h3>
+              <p>A spiritual journey of love, faith, and redemption by Umera Ahmed.</p>
+              <button class="preview-btn" onclick="openVideo('https://youtu.be/dvtQAUDSvpE?si=-ah3Pyx573uZN34S')">▶ Watch Trailer</button>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="slide">
+            <div class="slide-img"><img src="NOVELS/slider2.jpg" alt="Mystery novel"></div>
+            <div class="slide-info">
+              <h3>The Sinking City</h3>
+              <p>In a drowned world of Venice, a girl uncovers secrets that could change everything by Christine Cohen.</p>
+              <button class="preview-btn" onclick="openVideo('https://youtu.be/JPg_cznesxw?si=LdBmcIREt9L2ZV0j')">▶ Watch Trailer</button>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="slide">
+            <div class="slide-img"><img src="NOVELS/slider3.jpg" alt="Sci-fi novel"></div>
+            <div class="slide-info">
+              <h3>Jannat Kay Pattay</h3>
+              <p>A captivating journey of love, faith, and secrets, where hidden truths transform lives forever by Nimra Ahmed</p>
+              <button class="preview-btn" onclick="openVideo('https://youtu.be/YVPPwZvQNQ0?si=qhWgu872HUcpiF3u')">▶ Watch Trailer</button>
+            </div>
+          </div>
+        </div>
+        <div class="slider-arrows">
+          <div class="arrow prev" onclick="prevSlide()">‹</div>
+          <div class="arrow next" onclick="nextSlide()">›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Popup -->
+  <div class="video-popup" id="videoPopup">
+    <div class="video-container">
+      <div class="close-btn" onclick="closeVideo()">✖</div>
+      <iframe id="youtubePlayer" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- Circle Slider -->
+  <div id="container">
+    <h1 class="glow-heading">Choose Your Story</h1>
+    <br><br>
+    <div class="slider" id="slider">
+
+      <div class="circle-item">
+        <div class="circle active" data-index="0">
+          <img src="NOVELS/c1.jpg" alt="Peer-e-Kamil">
+        </div>
+        <br>
+        <a href="catalogues.html#spiritual"> <p class="circle-label">Spirtual & Romantic Novels</p></a>
+      </div>
+
+      <div class="circle-item">
+        <div class="circle" data-index="1">
+          <img src="NOVELS/c2.jpg" alt="The Sinking City">
+        </div>
+        <br>
+       <a href="catalogues.html#fantasy" ><p class="circle-label">Fantasy Novels</p></a>
+      </div>
+
+      <div class="circle-item">
+        <div class="circle" data-index="2">
+          <img src="NOVELS/c3.jpg" alt="Jannat Kay Pattay">
+        </div>
+        <br>
+        <a href="catalogues.html#romantic" ><p class="circle-label">Romantic Novels</p></a>
+      </div>
+
+      <div class="circle-item">
+        <div class="circle" data-index="3">
+          <img src="NOVELS/c4.jpg" alt="Book 4">
+        </div>
+        <br>
+        <a href="catalogues.html#horror" ><p class="circle-label">Horror Novels</p></a>
+      </div>
+
+      <div class="circle-item">
+        <div class="circle" data-index="4">
+          <img src="NOVELS/c5.jpg" alt="Book 5">
+        </div>
+        <br>
+        <a href="catalogues.html#mystery" ><p class="circle-label">Mystery/Thriller Novels</p></a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ✅ Top Trending Section -->
+  <section id="section2">
+    <h2>Top Trending</h2>
+    <div class="trending-grid">
+
+      <!-- Card 1 -->
+      <div class="trending-card">
+        <div class="rank-badge">1st</div>
+        <img src="NOVELS/Namal-home.webp" alt="NAMAL" class="book-cover">
+        <div class="card-info">
+          <h3>Namal by Nimra Ahmed</h3>
+          <p class="genre">Thriller / Suspense</p>
+          <p class="desc">"A gripping Urdu novel full of mystery, family secrets, and unexpected twists that keep readers hooked....</p>
+          <div class="card-footer"><span>1.2M views</span><span>Completed</span></div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="trending-card">
+        <div class="rank-badge">2nd</div>
+        <img src="NOVELS/Onyx-Storm-home.webp" alt="Onyx Storm" class="book-cover">
+        <div class="card-info">
+          <h3>Onyx Storm by Rebecca Yarros</h3>
+          <p class="genre">Fantasy Romance</p>
+          <p class="desc">"The third installment in the Empyrean series, filled with dragons, love, and explosive battles that fans can’t put down...</p>
+          <div class="card-footer"><span>980.4K views</span><span>Ongoing</span></div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="trending-card">
+        <div class="rank-badge">3rd</div>
+        <img src="NOVELS/Witchcraft for Wayward Girls-home.jpg" alt="Witchcraft for Wayward Girls" class="book-cover">
+        <div class="card-info">
+          <h3>Witchcraft for Wayward Girls by Grady Hendrix</h3>
+          <p class="genre">Horror</p>
+          <p class="desc">In 1970, a group of pregnant teen girls in a maternity home discover a strange book of witchcraft — and unleash something terrifying...</p>
+          <div class="card-footer"><span>1.1M views</span><span>Ongoing</span></div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="trending-card">
+        <img src="NOVELS/malla-home.png" alt="Mala by Nimra Ahmed" class="book-cover">
+        <div class="card-info">
+          <h3>Mala by Nimra Ahmed</h3>
+          <p class="genre">Horror / Thriller</p>
+          <p class="desc">"A chilling Urdu thriller where supernatural forces, suspense, and dark secrets collide, keeping readers on edge till the very end...</p>
+          <div class="card-footer"><span>875K views</span><span>Completed</span></div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="trending-card">
+        <img src="NOVELS/It Ends With Us – Colleen Hoover-home.jpeg" alt="It Ends With Us – Colleen Hoover" class="book-cover">
+        <div class="card-info">
+          <h3>It Ends With Us – Colleen Hoover</h3>
+          <p class="genre">Contemporary Romance</p>
+          <p class="desc">A heartfelt contemporary romance dealing with love, heartbreak, and personal growth...</p>
+          <div class="card-footer"><span>1.5M views</span><span>Completed</span></div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="trending-card">
+        <img src="NOVELS/images.jpeg" alt="Amar Bail" class="book-cover">
+        <div class="card-info">
+          <h3>Amar Bail – Umera Ahmed</h3>
+          <p class="genre">Drama / Revenge</p>
+          <p class="desc">A gripping Urdu novel exploring revenge, societal challenges, and complex relationships that captivate the reader...</p>
+          <div class="card-footer"><span>220K views</span><span>Completed</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- ✅Dive into The Fictional World -->
+<section id="spotlight">
+  <h2>Dive into The Fictional World</h2>
+  <div class="spotlight-grid">
+
+    <!-- Novel 1 -->
+    <div class="spotlight-card" onclick="openTrailer('NOVELS/halim-video.mp4')">
+      <img src="NOVELS/halim-home.webp" alt="Novel 1 Illustration" class="novel-img">
+      <div class="card-info">
+        <h3>HALIM by Nimra Ahmed</h3>
+        <p class="genre">Historical / Mystery / Adventure</p>
+      </div>
+      <div class="play-overlay">▶</div>
+    </div>
+
+    <!-- Novel 2 -->
+    <div class="spotlight-card" onclick="openTrailer('NOVELS/sulphite-video.mp4')">
+      <img src="NOVELS/sulphite-home.jpeg" alt="Novel 2 Illustration" class="novel-img">
+      <div class="card-info">
+        <h3>SULPHITE by Noor Rajpoot</h3>
+        <p class="genre">Thriller / Suspense / Mystery</p>
+      </div>
+      <div class="play-overlay">▶</div>
+    </div>
+
+    <!-- Novel 3 -->
+    <div class="spotlight-card" onclick="openTrailer('NOVELS/yaram-video.mp4')">
+      <img src="NOVELS/yaram-home.jpeg" alt="Novel 3 Illustration" class="novel-img">
+      <div class="card-info">
+        <h3>YARAM by Sumaira Hameed</h3>
+        <p class="genre">Romance / Friendship / Drama</p>
+      </div>
+      <div class="play-overlay">▶</div>
+    </div>
+
+    <!-- Novel 4 -->
+    <div class="spotlight-card" onclick="openTrailer('NOVELS/bismil-video.mp4')">
+      <img src="NOVELS/bismil-home.webp" alt="Novel 4 Illustration" class="novel-img">
+      <div class="card-info">
+        <h3>BISMIL by Mehrulnisa Shahmeer</h3>
+        <p class="genre">Revenge / Romance / Thriller</p>
+      </div>
+      <div class="play-overlay">▶</div>
+    </div>
+
+    <!-- Novel 5 -->
+    <div class="spotlight-card" onclick="openTrailer('NOVELS/malla-video.mp4')">
+      <img src="NOVELS/malla.webp" alt="Novel 5 Illustration" class="novel-img">
+      <div class="card-info">
+        <h3>MALA by Nimra Ahmed</h3>
+        <p class="genre">Mystery / Thriller / Black Magic</p>
+      </div>
+      <div class="play-overlay">▶</div>
+    </div>
+
+    <!-- Novel 6 -->
+    <div class="spotlight-card" onclick="openTrailer('NOVELS/usri-usra-video.mp4')">
+      <img src="NOVELS/usri-usra-home.webp" alt="Novel 6 Illustration" class="novel-img">
+      <div class="card-info">
+        <h3>USRI-USRA by Husna Hussain</h3>
+        <p class="genre">Social / Inspirational / Spiritual</p>
+      </div>
+      <div class="play-overlay">▶</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 🎬 Trailer Popup -->
+<div class="trailer-popup" id="trailerPopup">
+  <div class="trailer-container">
+    <div class="close-btn" onclick="openTrailer()">✖</div>
+    <video id="trailerPlayer" controls style="width:100%; border-radius:10px;">
+      <source id="videoSource" src="NOVELS/.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+<!-- ✅ Recent Articles Section -->
+<section id="recent-articles">
+  <div class="section-header">
+    <h2>FictionFlare Insights</h2>
+    
+  </div>
+
+  <div class="articles-grid">
+
+    <!-- Shorts Card 1 -->
+    <div class="article-card" onclick="openVideo('https://youtu.be/nzkbVoJwwiI')">
+      <img src="NOVELS/nimra-ahmed novels.jpeg" alt="Shorts 1">
+      <div class="card-info">
+        <h3>Top 10 URDU Novels by Nimra Ahmed</h3>
+        <p class="date">Sep 14, 2025</p>
+      </div>
+    </div>
+
+    <!-- Shorts Card 2 -->
+    <div class="article-card" onclick="openVideo('https://youtu.be/gNaslxftrac')">
+      <img src="NOVELS/best-books.jpeg" alt="Shorts 2">
+      <div class="card-info">
+        <h3>Best Mystery Books to Read in 2025</h3>
+        <p class="date">Sep 12, 2025</p>
+      </div>
+    </div>
+
+    <!-- Shorts Card 3 -->
+    <div class="article-card" onclick="openVideo('https://youtu.be/dZK5hE0nWhw')">
+      <img src="NOVELS/interview.jpg" alt="Shorts 3">
+      <div class="card-info">
+        <h3>Why Readers Love Nimra Ahmed’s Stories</h3>
+        <p class="date">Sep 10, 2025</p>
+      </div>
+    </div>
+
+    <!-- Shorts Card 4 -->
+    <div class="article-card" onclick="openVideo('https://youtu.be/4BSYz3ahmlw')">
+      <img src="NOVELS/halim-intro.png" alt="Shorts 4">
+      <div class="card-info">
+        <h3>A Journey into Halim</h3>
+        <p class="date">Sep 8, 2025</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ✅ Popup -->
+<div class="trailer-popup" id="trailerPopup">
+  <div class="trailer-container">
+    <div class="close-btn" onclick="openVideo()">✖</div>
+    <iframe id="trailerPlayer" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+</div>
+<!-- ✨ Magical Footer for Fictional Flare -->
+<footer class="magic-footer">
+  <div class="footer-content">
+    <img src="NOVELS/WEB LOGO 2.PNG" class="footer-logo-img" alt="Footer Logo">
+    <p class="footer-tagline">Lighting up imagination, one story at a time</p>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="arrival.html">New Arrival</a>
+      <a href="catalogues.html">Catalogues</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <p class="footer-copy">&copy; 2025 Fictional Flare. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+  <!-- JavaScript -->
+  <script>
+    const darkModeBtn = document.querySelector('.dark-mode-btn');
+    darkModeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+      darkModeBtn.innerHTML = document.body.classList.contains('light-theme') ? "&#9728;" : "&#9790;";
+    });
+
+    // const cartBtn = document.getElementById('cartBtn');
+    // const cartCount = document.getElementById('cartCount');
+    // let count = 0;
+    // cartBtn.addEventListener('click', () => { cartCount.textContent = ++count; });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const slider = document.querySelector('#slider1 .slider-container');
+      const slides = document.querySelectorAll('#slider1 .slide');
+      let currentSlide = 0;
+      function updateSlider() { slider.style.transform = `translateX(-${currentSlide * 100}%)`; }
+      window.nextSlide = function() { currentSlide = (currentSlide + 1) % slides.length; updateSlider(); }
+      window.prevSlide = function() { currentSlide = (currentSlide - 1 + slides.length) % slides.length; updateSlider(); }
+      window.openVideo = function(url) {
+        let videoId = "";
+        if (url.includes("youtu.be/")) { videoId = url.split("youtu.be/")[1].split("?")[0]; }
+        else if (url.includes("watch?v=")) { videoId = url.split("watch?v=")[1].split("&")[0]; }
+        else { videoId = url; }
+        document.getElementById('youtubePlayer').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+        document.getElementById('videoPopup').classList.add('active');
+      }
+      window.closeVideo = function() {
+        document.getElementById('videoPopup').classList.remove('active');
+        document.getElementById('youtubePlayer').src = "";
+      }
+      setInterval(window.nextSlide, 5000);
+    });
+
+    const circles = document.querySelectorAll('.circle');
+    let activeIndex = 0;
+    function setActive(index) {
+      circles.forEach((c, i) => c.classList.toggle('active', i === index));
+      activeIndex = index;
+    }
+    circles.forEach(c => c.addEventListener('click', () => setActive(+c.dataset.index)));
+    setInterval(() => setActive((activeIndex + 1) % circles.length), 4000);
+
+    document.querySelectorAll("#section2 .trending-card").forEach(card => {
+      card.addEventListener("click", () => {
+        alert("You clicked on " + card.querySelector("h3").textContent);
+      });
+    });
+  </script>
+  <script>
+  function openTrailer(videoPath) {
+    const videoPlayer = document.getElementById('trailerPlayer');
+    const videoSource = document.getElementById('videoSource');
+    videoSource.src = videoPath;
+    videoPlayer.load(); 
+    videoPlayer.play(); 
+    document.getElementById('trailerPopup').classList.add('active');
+  }
+
+  function closeTrailer() {
+    const videoPlayer = document.getElementById('trailerPlayer');
+    videoPlayer.pause();
+    videoPlayer.currentTime = 0; 
+    document.getElementById('trailerPopup').classList.remove('active');
+  }
+</script>
+<script>
+function openTrailer(url) {
+  document.getElementById('trailerPlayer').src = url + "?autoplay=1";
+  document.getElementById('trailerPopup').classList.add('active');
+}
+function closeTrailer() {
+  document.getElementById('trailerPopup').classList.remove('active');
+  document.getElementById('trailerPlayer').src = "";
+}
+</script>
+</body>
+</html>
